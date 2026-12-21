@@ -1,7 +1,8 @@
 export type Offer = {
   id: string;
   name: string;
-  status: "rodando" | "pausada" | "encerrada";
+  status: "rodando" | "pausada" | "encerrada"; // legado — não usado na UI
+  archived: boolean;
   started_at: string | null;
   created_at: string;
 };

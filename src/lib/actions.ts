@@ -44,10 +44,10 @@ export async function deleteOffer(formData: FormData) {
   redirect("/");
 }
 
-export async function updateOfferStatus(formData: FormData) {
+export async function toggleOfferArchived(formData: FormData) {
   const id = String(formData.get("id"));
-  const status = String(formData.get("status"));
-  await db().from("offers").update({ status }).eq("id", id);
+  const next = String(formData.get("next")) === "true";
+  await db().from("offers").update({ archived: next }).eq("id", id);
   revalidatePath("/");
   revalidatePath(`/ofertas/${id}`);
 }

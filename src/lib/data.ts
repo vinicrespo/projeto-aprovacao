@@ -2,7 +2,21 @@ import { db } from "./supabase";
 import type { Offer, DailyEntry, FixedExpense, Goal } from "./types";
 
 export async function getOffers(): Promise<Offer[]> {
-  const { data, error } = await db().from("offers").select("*").order("created_at");
+  const { data, error } = await db()
+    .from("offers")
+    .select("*")
+    .eq("archived", false)
+    .order("created_at");
+  if (error) throw error;
+  return data as Offer[];
+}
+
+export async function getArchivedOffers(): Promise<Offer[]> {
+  const { data, error } = await db()
+    .from("offers")
+    .select("*")
+    .eq("archived", true)
+    .order("name");
   if (error) throw error;
   return data as Offer[];
 }

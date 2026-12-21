@@ -6,7 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getOffer, getEntries, sumEntries, byDay } from "@/lib/data";
 import { brl, monthKey, monthLabel } from "@/lib/format";
-import { updateOfferStatus, deleteEntry } from "@/lib/actions";
+import { toggleOfferArchived, deleteEntry } from "@/lib/actions";
 import { DeleteOfferButton } from "@/components/DeleteOfferButton";
 
 export const dynamic = "force-dynamic";
@@ -29,19 +29,17 @@ export default async function OfferPage({
               <span>Oferta</span>·<span>{monthLabel(month)}</span>
             </div>
             <h1 className="text-2xl font-semibold flex items-center gap-3">{offer.name}
-              <span className={`text-xs px-2 py-0.5 rounded-full border border-line ${offer.status === "rodando" ? "text-pos" : "text-mut"}`}>{offer.status}</span>
+              {offer.archived && (
+                <span className="text-xs px-2 py-0.5 rounded-full border border-line text-mut">arquivada</span>
+              )}
             </h1>
           </div>
           <div className="flex items-center gap-2">
             <MonthPicker month={month} path={`/ofertas/${offer.id}`} />
-            <form action={updateOfferStatus} className="flex items-center gap-2">
+            <form action={toggleOfferArchived}>
               <input type="hidden" name="id" value={offer.id} />
-              <select name="status" defaultValue={offer.status} className="input w-36">
-                <option value="rodando">rodando</option>
-                <option value="pausada">pausada</option>
-                <option value="encerrada">encerrada</option>
-              </select>
-              <button className="btn-ghost">Status</button>
+              <input type="hidden" name="next" value={offer.archived ? "false" : "true"} />
+              <button className="btn-ghost">{offer.archived ? "Desarquivar" : "Arquivar"}</button>
             </form>
           </div>
         </div>

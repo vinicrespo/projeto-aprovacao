@@ -105,7 +105,7 @@ export default async function Dashboard({ searchParams }: { searchParams: { m?: 
               <Link key={offer.id} href={`/ofertas/${offer.id}`} className="card hover:border-brand transition block">
                 <div className="flex items-center justify-between">
                   <span className="font-medium">{offer.name}</span>
-                  <span className={`text-xs px-2 py-0.5 rounded-full border border-line ${offer.status === "rodando" ? "text-pos" : "text-mut"}`}>{offer.status}</span>
+                  <span className="text-mut text-xs">ver detalhes →</span>
                 </div>
                 <div className="grid grid-cols-4 gap-2 mt-3 text-sm [&>div]:whitespace-nowrap">
                   <div><div className="label">Gasto (mês)</div>{brl(spend)}</div>
