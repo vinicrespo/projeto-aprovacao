@@ -1,4 +1,3 @@
-import { Shell } from "@/components/Shell";
 import { Stat } from "@/components/ui";
 import { BarChart } from "@/components/Chart";
 import { EntryForm } from "@/components/EntryForm";
@@ -23,8 +22,7 @@ export default async function OfferPage({
   const rows = [...entries].sort((a, b) => b.entry_date.localeCompare(a.entry_date));
 
   return (
-    <Shell active={offer.id}>
-      <div className="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <div className="max-w-5xl mx-auto px-4 py-6 space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
             <div className="text-mut text-sm flex items-center gap-2">
@@ -98,6 +96,5 @@ export default async function OfferPage({
           <DeleteOfferButton id={offer.id} name={offer.name} />
         </div>
       </div>
-    </Shell>
   );
 }

@@ -1,4 +1,3 @@
-import { Shell } from "@/components/Shell";
 import { Stat } from "@/components/ui";
 import { DespesaRow } from "@/components/DespesaRow";
 import {
@@ -20,8 +19,7 @@ export default async function DespesasPage() {
   const totalVar = variableTotal(variaveis);
 
   return (
-    <Shell active="despesas">
-      <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
+    <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
         <div>
           <h1 className="text-2xl font-semibold">Despesas</h1>
           <p className="text-mut text-sm mt-1">
@@ -101,6 +99,5 @@ export default async function DespesasPage() {
           </div>
         </section>
       </div>
-    </Shell>
   );
 }

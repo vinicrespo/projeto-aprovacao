@@ -3,14 +3,64 @@
 @tailwind utilities;
 
 :root { color-scheme: dark; }
-html, body { background: #0b0f14; color: #e6edf3; }
-body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+html, body {
+  background:
+    radial-gradient(1200px 600px at 100% -10%, rgba(110,123,255,0.10), transparent 60%),
+    radial-gradient(1000px 500px at -10% 110%, rgba(74,168,255,0.08), transparent 55%),
+    #0a0e14;
+  background-attachment: fixed;
+  color: #e8eef6;
+}
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
 
-.card { @apply bg-panel border border-line rounded-xl p-4; }
-.input { @apply bg-panel2 border border-line rounded-lg px-3 py-2 text-txt outline-none focus:border-brand w-full; }
-.btn { @apply bg-brand text-white rounded-lg px-4 py-2 font-medium hover:opacity-90 transition; }
-.btn-ghost { @apply border border-line rounded-lg px-3 py-2 text-mut hover:text-txt hover:border-brand transition; }
-.label { @apply text-mut text-xs uppercase tracking-wide mb-1 block; }
+/* Scrollbar discreta */
+* { scrollbar-width: thin; scrollbar-color: #2a3542 transparent; }
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-thumb { background: #2a3542; border-radius: 999px; }
+*::-webkit-scrollbar-thumb:hover { background: #38465a; }
+
+.card {
+  @apply bg-panel border border-line rounded-2xl p-4 shadow-card;
+}
+.input {
+  @apply bg-panel2 border border-line rounded-xl px-3 py-2 text-txt outline-none w-full transition;
+  @apply focus:border-brand focus:ring-2 focus:ring-brand/25;
+}
+.btn {
+  @apply text-white rounded-xl px-4 py-2 font-medium transition shadow-glow;
+  background-image: linear-gradient(135deg, #6e7bff, #4aa8ff);
+}
+.btn:hover { @apply brightness-110; }
+.btn:active { @apply scale-[0.98]; }
+.btn-ghost {
+  @apply border border-line rounded-xl px-3 py-2 text-mut bg-panel2/40 transition;
+  @apply hover:text-txt hover:border-brand/60 hover:bg-panel2 active:scale-[0.98];
+}
+.label { @apply text-mut text-[11px] uppercase tracking-wider mb-1 block; }
+
 table { @apply w-full text-sm; }
-th { @apply text-mut text-xs uppercase tracking-wide text-left font-medium py-2 px-3 border-b border-line; }
-td { @apply py-2 px-3 border-b border-line/50; }
+th { @apply text-mut text-[11px] uppercase tracking-wider text-left font-medium py-2 px-3 border-b border-line; }
+td { @apply py-2.5 px-3 border-b border-line/40; }
+tbody tr { @apply transition-colors; }
+tbody tr:hover { @apply bg-panel2/40; }
+
+/* Skeleton shimmer para as telas de carregamento */
+.skeleton {
+  @apply rounded-xl bg-panel2/70 relative overflow-hidden;
+}
+.skeleton::after {
+  content: "";
+  position: absolute; inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  animation: shimmer 1.3s infinite;
+}
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+
+/* Transição suave do conteúdo ao trocar de página */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.page-in { animation: fadeIn 0.18s ease-out; }

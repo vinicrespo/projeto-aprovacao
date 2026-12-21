@@ -20,8 +20,8 @@ export function isValid(token?: string | null) {
 }
 
 export function checkCredentials(user: string, pass: string) {
-  const U = process.env.APP_USER || "teste";
-  const P = process.env.APP_PASSWORD || "teste";
+  const U = process.env.APP_USER || "admin";
+  const P = process.env.APP_PASSWORD || "admin";
   return user === U && pass === P;
 }
 

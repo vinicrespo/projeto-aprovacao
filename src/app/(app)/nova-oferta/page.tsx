@@ -1,12 +1,10 @@
-import { Shell } from "@/components/Shell";
 import { createOfferAndOpen } from "@/lib/actions";
 
 export const dynamic = "force-dynamic";
 
 export default function NovaOferta({ searchParams }: { searchParams: { e?: string } }) {
   return (
-    <Shell>
-      <div className="max-w-md mx-auto px-4 py-16">
+    <div className="max-w-md mx-auto px-4 py-16">
         <div className="card space-y-5">
           <div className="text-center">
             <div className="text-4xl mb-2">🚀</div>
@@ -25,6 +23,5 @@ export default function NovaOferta({ searchParams }: { searchParams: { e?: strin
           </form>
         </div>
       </div>
-    </Shell>
   );
 }

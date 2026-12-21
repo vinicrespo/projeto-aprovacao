@@ -1,4 +1,3 @@
-import { Shell } from "@/components/Shell";
 import { Stat } from "@/components/ui";
 import { getTotalSpendAllTime, getInvoicePayments, getSetting } from "@/lib/data";
 import { brl, todayISO } from "@/lib/format";
@@ -18,8 +17,7 @@ export default async function FaturaPage() {
     payments.filter((p) => p.source === src).reduce((s, p) => s + Number(p.amount), 0);
 
   return (
-    <Shell active="fatura">
-      <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
         <div>
           <div className="text-mut text-sm">Cartão de crédito — Itaú (PF)</div>
           <h1 className="text-2xl font-semibold">Fatura</h1>
@@ -120,6 +118,5 @@ export default async function FaturaPage() {
           </table>
         </section>
       </div>
-    </Shell>
   );
 }

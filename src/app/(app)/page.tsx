@@ -1,4 +1,3 @@
-import { Shell } from "@/components/Shell";
 import { Stat } from "@/components/ui";
 import { BarChart } from "@/components/Chart";
 import { MonthPicker } from "@/components/MonthPicker";
@@ -52,8 +51,7 @@ export default async function Dashboard({ searchParams }: { searchParams: { m?: 
   });
 
   return (
-    <Shell active="consolidado">
-      <div className="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <div className="max-w-6xl mx-auto px-4 py-6 space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
             <div className="text-mut text-sm">Consolidado Geral</div>
@@ -150,6 +148,5 @@ export default async function Dashboard({ searchParams }: { searchParams: { m?: 
           <button className="btn">Salvar meta</button>
         </form>
       </div>
-    </Shell>
   );
 }
