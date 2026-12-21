@@ -15,9 +15,11 @@ export default async function OfferPage({
   params, searchParams,
 }: { params: { id: string }; searchParams: { m?: string } }) {
   const month = searchParams?.m || monthKey();
-  const offer = await getOffer(params.id);
+  const [offer, entries] = await Promise.all([
+    getOffer(params.id),
+    getEntries(month, params.id),
+  ]);
   if (!offer) notFound();
-  const entries = await getEntries(month, offer.id);
   const t = sumEntries(entries);
   const rows = [...entries].sort((a, b) => b.entry_date.localeCompare(a.entry_date));
 

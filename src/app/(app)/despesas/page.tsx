@@ -27,7 +27,7 @@ export default async function DespesasPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <Stat label="Fixas (mês)" value={brl(totalFixo)} tone="neg" />
           <Stat label="Variáveis (mês)" value={brl(totalVar)} tone="neg" />
           <Stat label="Total despesas" value={brl(totalFixo + totalVar)} tone="neg" />

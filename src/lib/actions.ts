@@ -201,6 +201,12 @@ export async function setSelectedMonth(formData: FormData) {
   redirect(m ? `${path}?m=${m}` : path);
 }
 
+// Salva o mês selecionado sem redirecionar — a navegação é feita no cliente.
+export async function saveSelectedMonth(m: string) {
+  if (!m) return;
+  await db().from("app_settings").upsert({ key: "sel_month", txt: m, num: 0 }, { onConflict: "key" });
+}
+
 export async function saveVariableExpense(formData: FormData) {
   const month = String(formData.get("month"));
   const description = String(formData.get("description") || "").trim();

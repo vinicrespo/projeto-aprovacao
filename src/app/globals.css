@@ -64,3 +64,6 @@ tbody tr:hover { @apply bg-panel2/40; }
 /* Transição suave do conteúdo ao trocar de página */
 @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .page-in { animation: fadeIn 0.18s ease-out; }
+
+/* Drawer do menu no mobile */
+@keyframes slideIn { from { transform: translateX(-100%); } to { transform: none; } }

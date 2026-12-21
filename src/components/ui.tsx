@@ -17,7 +17,7 @@ export function Stat({
     <div className="card relative overflow-hidden">
       <span className={`absolute left-0 top-0 h-full w-1 ${dot} opacity-70`} />
       <div className="label flex items-center gap-1.5">{label}</div>
-      <div className={`text-[1.6rem] leading-tight font-semibold tabular-nums ${color}`}>{value}</div>
+      <div className={`text-[1.35rem] sm:text-[1.6rem] leading-tight font-semibold tabular-nums ${color}`}>{value}</div>
       {sub && <div className="text-mut text-xs mt-1">{sub}</div>}
     </div>
   );
